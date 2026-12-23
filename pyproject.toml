@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fine-tuning-llms"
+version = "0.2.0"
+description = "Typed LoRA/QLoRA supervised fine-tuning toolkit and CLI for Qwen3 on CodeForces-CoTS."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "arman1o1" }]
+keywords = ["llm", "fine-tuning", "lora", "qlora", "sft", "qwen3", "codeforces", "peft", "trl"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.1.0",
+    "transformers>=4.56.0,<6.0",
+    "datasets>=2.14.0",
+    "peft>=0.12.0",
+    "trl>=0.20.0",
+    "accelerate>=0.33.0",
+    "huggingface-hub>=0.24.0",
+]
+qlora = [
+    "bitsandbytes>=0.43.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[project.scripts]
+ft-llm = "fine_tuning_llms.cli:cli_entrypoint"
+
+[project.urls]
+Homepage = "https://github.com/arman1o1/fine-tuning-llms"
+Repository = "https://github.com/arman1o1/fine-tuning-llms"
+Issues = "https://github.com/arman1o1/fine-tuning-llms/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fine_tuning_llms"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests", "qwen3-codeforces-lora"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_configs = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
